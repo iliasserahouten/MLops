@@ -9,3 +9,7 @@ models/
 
 .DS_Store
 .vscode/drift_report.html
+__pycache__/
+.pytest_cache/
+__pycache__/
+.pytest_cache/
