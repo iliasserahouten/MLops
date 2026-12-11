@@ -121,7 +121,7 @@ Sous Linux ou macOS, utiliser `curl` à la place de `Invoke-RestMethod` et `open
 | `appels_sav`        | distance de Wasserstein    | 0,034 | non    |
 | `anciennete_mois`   | distance de Wasserstein    | 0,031 | non    |
 
-**Intégration continue** : à chaque push sur `main` et à chaque pull request vers `main`, GitHub Actions installe les dépendances (Python 3.9), lance les 3 tests de `tests/test_api.py`, puis construit l'image Docker.
+**Intégration continue** : à chaque push sur `main` et à chaque pull request vers `main`, GitHub Actions installe les dépendances (Python 3.12), lance les 3 tests de `tests/test_api.py`, puis construit l'image Docker.
 
 ## Versions des données
 
@@ -148,5 +148,5 @@ Pour revenir à la dernière version : `git checkout main` puis `dvc checkout`.
 - Le stockage DVC est un dossier local (`C:\Temp\dvc-remote-storage`), non partagé. Après un clone, `dvc pull` ne fonctionnera pas : les jeux de données se régénèrent avec `python src/generate_data.py v2` et `python src/generate_data.py drifted`. Sous Windows, le fichier régénéré a exactement l'empreinte MD5 du pointeur ; sous Linux ou macOS, les fins de ligne (LF au lieu de CRLF) changent l'empreinte sans changer les données.
 - Le dossier `mlruns/` (runs MLflow) est ignoré par Git. Les captures d'écran du dossier `docs/captures` servent de trace des expériences.
 - `models/production_model` est versionné par Git : l'API, l'image Docker et la CI l'utilisent sans dépendre du registre MLflow local.
-- Python 3.10 à 3.12 en local ; l'image Docker et la CI utilisent Python 3.9.
+- Python 3.10 à 3.12 en local et en CI ; l'image Docker utilise Python 3.9.
 - Rapports : `docs/rapport_tp1.pdf` (étape 1) et `docs/rapport_tp2.pdf` (étape 2, source `docs/rapport_tp2.tex`). Captures 01 à 10 pour l'étape 1, 11 à 18 pour l'étape 2.
