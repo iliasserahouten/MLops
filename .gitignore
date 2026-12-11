@@ -1,3 +1,11 @@
+
 .venv/
+__pycache__/
+*.pyc
+
 mlruns/
 confusion_matrix.png
+models/
+
+.DS_Store
+.vscode/drift_report.html
